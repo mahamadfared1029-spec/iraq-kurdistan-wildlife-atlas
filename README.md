@@ -5,6 +5,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg?style=flat-square)](https://creativecommons.org/licenses/by/4.0/)
 [![Species](https://img.shields.io/badge/Species-512%20Unique%20Taxa-1B4332?style=flat-square)](#key-benchmarks)
 [![Python Notebook](https://img.shields.io/badge/Python-Analytics%20Notebook-3776AB?style=flat-square)](./notebooks/Iraq_Kurdistan_Biodiversity_Analytics_v6.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mahamadfared1029-spec/iraq-kurdistan-wildlife-atlas/blob/main/notebooks/Run_BioCLIP_Colab.ipynb)
 
 A standalone, publication-grade web atlas and interactive field guide for **Iraq & Kurdistan's wildlife, flora, and ecosystems**, powered strictly by the verified [`iraq_kurdistan_wildlife_atlas_v6.json`](./iraq_kurdistan_wildlife_atlas_v6.json) dataset.
 
@@ -26,7 +27,8 @@ A standalone, publication-grade web atlas and interactive field guide for **Iraq
 ## Architecture & Tech Stack
 
 - **Frontend:** Vite + React + TypeScript + Tailwind CSS
-- **Cartography:** Leaflet.js (`leaflet`) with interactive KBA & Protected Area markers
+- **Cartography:** Leaflet.js (`leaflet`) with Esri Topo, Esri Satellite & OpenStreetMap layers
+- **Zero-Server AI Identifier:** In-browser CLIP (`@huggingface/transformers`, `Xenova/clip-vit-base-patch32`) + Full **BioCLIP (`hf-hub:imageomics/bioclip`)** via [`notebooks/Run_BioCLIP_Colab.ipynb`](./notebooks/Run_BioCLIP_Colab.ipynb)
 - **Icons:** Lucide React (`lucide-react`)
 - **Reproducible Analytics:** [`notebooks/Iraq_Kurdistan_Biodiversity_Analytics_v6.ipynb`](./notebooks/Iraq_Kurdistan_Biodiversity_Analytics_v6.ipynb)
 

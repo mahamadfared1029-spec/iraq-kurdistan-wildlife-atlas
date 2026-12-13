@@ -6,6 +6,7 @@ import { HeroBenchmarks } from './components/HeroBenchmarks';
 import { KbaMapSection } from './components/KbaMapSection';
 import { SpeciesExplorer } from './components/SpeciesExplorer';
 import { GovernorateExplorer } from './components/GovernorateExplorer';
+import { WildlifeAiIdentifier } from './components/WildlifeAiIdentifier';
 import { FooterCitation } from './components/FooterCitation';
 
 const dataset = rawAtlasData as AtlasDataset;
@@ -49,7 +50,7 @@ export function App() {
         onToggleDarkMode={() => setDarkMode((prev) => !prev)}
       />
 
-      <main className="pb-20 md:pb-8">
+      <main className="pb-20 lg:pb-8">
         {activeTab === 'overview' && (
           <HeroBenchmarks dataset={dataset} onSelectTab={handleSelectTab} />
         )}
@@ -79,7 +80,13 @@ export function App() {
           />
         )}
 
-        {activeTab === 'research' && <FooterCitation />}
+        {activeTab === 'ai' && (
+          <WildlifeAiIdentifier species={dataset.species} />
+        )}
+
+        {activeTab === 'research' && (
+          <FooterCitation onSelectTab={handleSelectTab} />
+        )}
       </main>
     </div>
   );

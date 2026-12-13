@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   Award,
-  BookMarked,
   BookOpen,
   CheckCircle2,
   ExternalLink,
@@ -10,6 +9,7 @@ import {
   MapPin,
   Search,
   ShieldAlert,
+  Sparkles,
 } from 'lucide-react';
 import type { AtlasDataset } from '../types/atlas';
 import { THREATENED_STATUSES } from '../utils/atlasHelpers';
@@ -84,10 +84,10 @@ export function HeroBenchmarks({ dataset, onSelectTab }: HeroBenchmarksProps) {
       icon: Map,
     },
     {
-      tab: 'research',
-      title: 'Research & Citations',
-      subtitle: 'Zenodo DOI, ORCID, Python notebook & APA 7th',
-      icon: BookMarked,
+      tab: 'ai',
+      title: 'Launch Wildlife AI Identifier',
+      subtitle: 'In-browser CLIP + Google Colab BioCLIP',
+      icon: Sparkles,
     },
   ];
 
