@@ -32,7 +32,7 @@ export function GovernorateExplorer({
   return (
     <section
       id="governorates"
-      className="border-b border-[#1B4332]/15 py-12 sm:py-16 dark:border-emerald-900/40"
+      className="py-6 sm:py-8"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -132,10 +132,7 @@ export function GovernorateExplorer({
                 <div className="mt-6 border-t border-slate-200 pt-4 dark:border-emerald-900/50">
                   <button
                     type="button"
-                    onClick={() => {
-                      onSelectGovernorateForSpecies(activeGov.governorate);
-                      document.getElementById('species-explorer')?.scrollIntoView({ behavior: 'smooth' });
-                    }}
+                    onClick={() => onSelectGovernorateForSpecies(activeGov.governorate)}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1B4332] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#143326] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332] dark:bg-emerald-700 dark:hover:bg-emerald-600"
                   >
                     Explore {activeGov.governorate} Species in Atlas

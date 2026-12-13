@@ -95,7 +95,7 @@ export function SpeciesExplorer({
   return (
     <section
       id="species-explorer"
-      className="border-b border-[#1B4332]/15 py-12 sm:py-16 dark:border-emerald-900/40"
+      className="py-6 sm:py-8"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import rawAtlasData from '../iraq_kurdistan_wildlife_atlas_v6.json';
 import type { AtlasDataset } from './types/atlas';
-import { Navbar } from './components/Navbar';
+import { Navbar, type AtlasTab } from './components/Navbar';
 import { HeroBenchmarks } from './components/HeroBenchmarks';
 import { KbaMapSection } from './components/KbaMapSection';
 import { SpeciesExplorer } from './components/SpeciesExplorer';
@@ -12,6 +12,7 @@ const dataset = rawAtlasData as AtlasDataset;
 
 export function App() {
   const [darkMode, setDarkMode] = useState(false);
+  const [activeTab, setActiveTab] = useState<AtlasTab>('overview');
   const [externalRegionFilter, setExternalRegionFilter] = useState('');
 
   useEffect(() => {
@@ -28,34 +29,58 @@ export function App() {
     []
   );
 
+  const handleSelectTab = (tab: AtlasTab) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleJumpToSpeciesByRegion = (gov: string) => {
+    setExternalRegionFilter(gov);
+    setActiveTab('species');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div id="top" className="min-h-screen bg-[#F8F7F4] text-[#0F172A] dark:bg-[#0B1410] dark:text-slate-100">
-      <Navbar darkMode={darkMode} onToggleDarkMode={() => setDarkMode((prev) => !prev)} />
+      <Navbar
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        darkMode={darkMode}
+        onToggleDarkMode={() => setDarkMode((prev) => !prev)}
+      />
 
-      <main>
-        <HeroBenchmarks dataset={dataset} />
+      <main className="pb-20 md:pb-8">
+        {activeTab === 'overview' && (
+          <HeroBenchmarks dataset={dataset} onSelectTab={handleSelectTab} />
+        )}
 
-        <KbaMapSection
-          kbas={dataset.protectedAreasAndKBAs}
-          darkMode={darkMode}
-          onFilterByGovernorate={(gov) => setExternalRegionFilter(gov)}
-        />
+        {activeTab === 'map' && (
+          <KbaMapSection
+            kbas={dataset.protectedAreasAndKBAs}
+            isActive={activeTab === 'map'}
+            onFilterByGovernorate={handleJumpToSpeciesByRegion}
+          />
+        )}
 
-        <SpeciesExplorer
-          species={dataset.species}
-          governorates={dataset.governorates}
-          ecoregions={ecoregions}
-          externalRegionFilter={externalRegionFilter}
-        />
+        {activeTab === 'species' && (
+          <SpeciesExplorer
+            species={dataset.species}
+            governorates={dataset.governorates}
+            ecoregions={ecoregions}
+            externalRegionFilter={externalRegionFilter}
+          />
+        )}
 
-        <GovernorateExplorer
-          governorates={dataset.governorates}
-          species={dataset.species}
-          onSelectGovernorateForSpecies={(gov) => setExternalRegionFilter(gov)}
-        />
+        {activeTab === 'governorates' && (
+          <GovernorateExplorer
+            governorates={dataset.governorates}
+            species={dataset.species}
+            onSelectGovernorateForSpecies={handleJumpToSpeciesByRegion}
+          />
+        )}
+
+        {activeTab === 'research' && <FooterCitation />}
       </main>
-
-      <FooterCitation />
     </div>
   );
 }
